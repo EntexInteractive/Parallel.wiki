@@ -6,8 +6,8 @@ Cleans up the local file system by removing older files. This only removes files
 
 | Parameter | Short hand | Type | Required | Description |
 |-----------|------------|------|----------|-------------|
-| path | -p | string | No | The source path to clean. |
 | days | -d | int | No | The amount of days to hang onto files. |
+| path | -p | string | No | The source path to clean. |
 | recursive | -R | bool | No | If to include subdirectories. |
 | verbose | -v | bool | No | Shows verbose output. |
 
@@ -34,12 +34,12 @@ parallel restore --path "C:\Users\Parallel\Documents" --remap "/home/parallel/Do
 
 | Parameter | Short hand | Type | Required | Description |
 |-----------|------------|------|----------|-------------|
-| path | -p | string | No | The source path to restore. |
-| config | -c | string | No | The vault configuration to use. |
 | before |  | datetime | No | Restores files before a certain timestamp. |
-| remap |  | string | No | The output directory remapping. |
-| force | -f | bool | No | Forces overwriting any files. |
+| config | -c | string | No | The vault configuration to use. |
 | dry-run |  | bool | No | Previews a command without executing it. |
+| force | -f | bool | No | Forces overwriting any files. |
+| path | -p | string | No | The source path to restore. |
+| remap |  | string | No | The output directory remapping. |
 
 # Sync
 ```
@@ -54,9 +54,9 @@ Backs up the current file system with the vaults. By default, it will only sync 
 
 | Parameter | Short hand | Type | Required | Description |
 |-----------|------------|------|----------|-------------|
-| path | -p | string | No | The source path to back up. |
 | config | -c | string | No | The vault configuration to use. |
 | force | -f | bool | No | Forces overwriting any files. |
+| path | -p | string | No | The source path to back up. |
 
 *Note: You can add or remove directories via the subcommands below.*
 
@@ -70,8 +70,8 @@ Adds a new directory to the backup list.
 
 | Parameter | Short hand | Type | Required | Description |
 |-----------|------------|------|----------|-------------|
-| path | None | string | Yes | The path to add. |
 | config | -c | string | No | The vault configuration to use. |
+| path | | string | Yes | The path to add for syncing. |
 
 
 ## Sync remove
@@ -84,5 +84,5 @@ Removes a directory from the backup list.
 
 | Parameter | Short hand | Type | Required | Description |
 |-----------|------------|------|----------|-------------|
-| path | None | string | Yes | The path to remove. |
 | config | -c | string | No | The vault configuration to use. |
+| path | | string | Yes | The path to remove from syncing. |
