@@ -16,7 +16,7 @@ Cleans up the local file system by removing older files. This only removes files
 # Restore
 
 ```
-parallel restore [--path] [--config] [--before] [--remap] [--force]
+parallel restore [--path] [--config] [--before] [--remap] [--force] [--dry-run]
 ```
 Restores files from a vault. By default, this will be the first enabled vault unless the `--config` option is specified. It's important to note that when using the `--path` option, the path refers to the local system path where the file was backed up.
 
