@@ -18,7 +18,22 @@ Cleans up the local file system by removing older files. This only removes files
 ```
 parallel restore [--path] [--config] [--before] [--remap] [--force] [--dry-run]
 ```
-Restores files from a vault. By default, this will be the first enabled vault unless the `--config` option is specified. It's important to note that when using the `--path` option, the path refers to the local system path where the file was backed up.
+Restores files from a vault. By default, this will be the first enabled vault unless the `--config` option is specified. It's important to note that when using the `--path` option, the path refers to the local path on the computer that did the syncing.
+
+### Restoring previous versions
+
+One of the benefits of using Parallel is its file versioning. This means that each time a file is synced, its previous version is preserved in the vault. This allows files to be restored to earlier states using the `--before` option. This is useful when a file has been modified over time, and you want to revert to an earlier version. To do this, simply specify a specific time in its history. It's important to note that version timestamps are based on when the file was synced into the vault, not its last-modified time. The restore command will also only restore missing or changed files unless the `--force` option is used.
+
+Here are a couple examples:
+```
+parallel restore --path "C:\Windows\System32" --before "12/16/25"
+parallel restore --path "C:\Windows\System32" --before "December 16, 2025"
+parallel restore --path "C:\Windows\System32" --before "2025-12-16 5:11 PM"
+parallel restore --path "C:\Windows\System32" --before "2025-12-16T23:11:00Z"
+parallel restore --path "C:\Windows\System32" --before 1765926660000
+```
+
+### Remapping files
 
 Sometimes you might want to restore or move files between vaults or different computers. In these instances, it's recommended to use the `--remap` option. This will replace the original file path, allowing you to move files wherever you like while preserving the original folder structure.
 
@@ -34,7 +49,7 @@ parallel restore --path "C:\Users\Parallel\Documents" --remap "/home/parallel/Do
 
 | Parameter | Short hand | Type | Required | Description |
 |-----------|------------|------|----------|-------------|
-| before |  | datetime | No | Restores files before a certain timestamp. |
+| before |  | string | No | Restores files before a certain timestamp. |
 | config | -c | string | No | The vault configuration to use. |
 | dry-run |  | bool | No | Previews a command without executing it. |
 | force | -f | bool | No | Forces overwriting any files. |
