@@ -13,6 +13,46 @@ Cleans up the local file system by removing older files. This only removes files
 
 *Note: The days specified in the command cannot be lower than the RetentionPeriod in the main config.*
 
+# Prune
+
+```
+parallel prune [--path] [--config] [--before] [--days] [--force]
+```
+
+Permanently deletes archived files from vaults. This is typically used to remove old archived files to reduce storage size.
+
+| Parameter | Short hand | Type | Required | Description |
+|-----------|------------|------|----------|-------------|
+| before |  | datetime | No | Specified timestamp as the pruning reference point. |
+| config | -c | string | No | The vault configuration to use. |
+| days | -d | int | No | Specified number of days before the reference point. |
+| dry-run |  | bool | No | Previews the command without executing it. |
+| force | -f | bool | No | Forces pruning, bypassing safe guards. |
+| path | -p | string | No | The source path to prune. |
+
+*Warning: Pruning permanently deletes files and cannot be undone.*
+
+### Pruning behavior
+
+By default, files older than 180 days (6 months) are deleted. The prune period can be changed in the vault configuration file. By default, files older than the configured prune period are deleted. If --days is specified, the prune cutoff is calculated by subtracting the specified number of days from the reference point. Either when specified when using the `--before` option or the current system time.
+
+#### Examples
+
+Delete files older than 30 days from now:
+```
+parallel prune --days 30
+```
+
+Delete files older than 7 days before December 16, 2025:
+```
+parallel prune --before "December 16, 2025" --days 7
+```
+
+Delete files older than the configured prune period relative to December 16, 2025:
+```
+parallel prune --before "2025-12-16"
+```
+
 # Restore
 
 ```
@@ -20,11 +60,20 @@ parallel restore [--path] [--config] [--before] [--remap] [--force] [--dry-run]
 ```
 Restores files from a vault. By default, this will be the first enabled vault unless the `--config` option is specified. It's important to note that when using the `--path` option, the path refers to the local path on the computer that did the syncing.
 
+| Parameter | Short hand | Type | Required | Description |
+|-----------|------------|------|----------|-------------|
+| before |  | string | No | Restores files before a certain timestamp. |
+| config | -c | string | No | The vault configuration to use. |
+| dry-run |  | bool | No | Previews a command without executing it. |
+| force | -f | bool | No | Forces restoring, bypassing safe guards. |
+| path | -p | string | No | The source path to restore. |
+| remap |  | string | No | The output directory remapping. |
+
 ### Restoring previous versions
 
 One of the benefits of using Parallel is its file versioning. This means that each time a file is synced, its previous version is preserved in the vault. This allows files to be restored to earlier states using the `--before` option. This is useful when a file has been modified over time, and you want to revert to an earlier version. To do this, simply specify a specific time in its history. It's important to note that version timestamps are based on when the file was synced into the vault, not its last-modified time. The restore command will also only restore missing or changed files unless the `--force` option is used.
 
-Here are a couple examples:
+Here are a couple of examples:
 ```
 parallel restore --path "C:\Windows\System32" --before "12/16/25"
 parallel restore --path "C:\Windows\System32" --before "December 16, 2025"
@@ -47,15 +96,6 @@ It's also important to note that this works between operating systems. If you're
 parallel restore --path "C:\Users\Parallel\Documents" --remap "/home/parallel/Documents"
 ```
 
-| Parameter | Short hand | Type | Required | Description |
-|-----------|------------|------|----------|-------------|
-| before |  | string | No | Restores files before a certain timestamp. |
-| config | -c | string | No | The vault configuration to use. |
-| dry-run |  | bool | No | Previews a command without executing it. |
-| force | -f | bool | No | Forces overwriting any files. |
-| path | -p | string | No | The source path to restore. |
-| remap |  | string | No | The output directory remapping. |
-
 # Sync
 ```
 parallel sync [--path] [--config] [--force]
@@ -70,7 +110,7 @@ Backs up the current file system with the vaults. By default, it will only sync 
 | Parameter | Short hand | Type | Required | Description |
 |-----------|------------|------|----------|-------------|
 | config | -c | string | No | The vault configuration to use. |
-| force | -f | bool | No | Forces overwriting any files. |
+| force | -f | bool | No | Forces syncing, bypassing safe guards. |
 | path | -p | string | No | The source path to back up. |
 
 *Note: You can add or remove directories via the subcommands below.*
