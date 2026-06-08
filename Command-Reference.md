@@ -39,6 +39,7 @@ parallel restore --path "C:\Users\Parallel\Documents" --remap "/home/parallel/Do
 | before |  | datetime | No | Restores files before a certain timestamp. |
 | remap |  | string | No | The output directory remapping. |
 | force | -f | bool | No | Forces overwriting any files. |
+| dry-run |  | bool | No | Previews a command without executing it. |
 
 # Sync
 ```
