@@ -34,7 +34,9 @@ Permanently deletes archived files from vaults. This is typically used to remove
 
 ### Pruning behavior
 
-By default, files older than 180 days (6 months) are deleted. The prune period can be changed in the vault configuration file. By default, files older than the configured prune period are deleted. If --days is specified, the prune cutoff is calculated by subtracting the specified number of days from the reference point. Either when specified when using the `--before` option or the current system time.
+By default, files older than 180 days (6 months) are deleted. The prune period can be changed in the vault configuration file. Files older than the configured prune period are deleted. If `--days` is specified, the prune cutoff is calculated by subtracting the specified number of days from the reference point. Either when specified when using the `--before` option or the current system time. 
+
+It's important to note that both the `--before` and `--days` options **bypass** the default prune period, so it's recommended to test first with `--dry-run`.
 
 #### Examples
 
@@ -79,7 +81,6 @@ parallel restore --path "C:\Windows\System32" --before "12/16/25"
 parallel restore --path "C:\Windows\System32" --before "December 16, 2025"
 parallel restore --path "C:\Windows\System32" --before "2025-12-16 5:11 PM"
 parallel restore --path "C:\Windows\System32" --before "2025-12-16T23:11:00Z"
-parallel restore --path "C:\Windows\System32" --before 1765926660000
 ```
 
 ### Remapping files
